@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import cngLogo from "@/assets/cryptonews-georgia-logo.png.asset.json";
 
 interface MediaPartner {
   name: string;
@@ -6,12 +7,20 @@ interface MediaPartner {
   href: string;
 }
 
-// Add future media partners here — each renders as a clickable logo card.
-const mediaPartners: MediaPartner[] = [{
-  name: "MetaTalks",
-  logo: "/lovable-uploads/metatalks-logo.svg",
-  href: "https://www.metatalks.ai/inside-wingmen-the-web3-crime-drama-pioneering-on-chain-film-production/",
-}];
+// Add future media partners here — each renders as a clickable logo card,
+// stacked vertically in order (first entry on top).
+const mediaPartners: MediaPartner[] = [
+  {
+    name: "MetaTalks",
+    logo: "/lovable-uploads/metatalks-logo.svg",
+    href: "https://www.metatalks.ai/inside-wingmen-the-web3-crime-drama-pioneering-on-chain-film-production/",
+  },
+  {
+    name: "CryptoNews Georgia",
+    logo: cngLogo.url,
+    href: "https://cryptonews.ge/wingmen-web3-kripto-seriali/",
+  },
+];
 
 export const MediaSection = () => {
   return (
@@ -24,7 +33,7 @@ export const MediaSection = () => {
           <div className="mt-3 h-px w-24 mx-auto bg-primary/60" />
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-10 md:gap-16">
+        <div className="flex flex-col items-center justify-center gap-8 md:gap-10">
           {mediaPartners.map(partner => (
             <motion.a
               key={partner.name}
